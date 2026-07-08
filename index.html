@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asta Tecnologia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden; 
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 60px; 
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+
+        h1 span {
+            display: inline-block;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: ondaEEntradaSaida 5.5s ease-in-out infinite;
+        }
+
+        h1 span.espaco {
+            width: 1rem;
+        }
+
+        @keyframes ondaEEntradaSaida {
+            0% { opacity: 0; transform: translateX(200px) translateY(0); }
+            15% { opacity: 1; transform: translateX(0) translateY(0); }
+            20% { transform: translateX(0) translateY(-20px); }
+            27% { transform: translateX(0) translateY(0); }
+            82% { opacity: 1; transform: translateX(0) translateY(0); }
+            100% { opacity: 0; transform: translateX(300px) translateY(0); }
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #8b949e;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #0d1117;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        footer {
+            width: 100%;
+            padding: 20px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px; 
+        }
+
+        footer a {
+            color: #8b949e; 
+            font-size: 1.8rem; 
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        footer a.facebook:hover { color: #1877f2; transform: translateY(-3px); }
+        footer a.instagram:hover { color: #e1306c; transform: translateY(-3px); }
+        footer a.linkedin:hover { color: #0077b5; transform: translateY(-3px); }
+
+        /* ==================== ESTILOS DO MODAL DE SAÍDA ==================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: #161b22;
+            border: 2px solid #ff4a4a; /* Borda vermelha para chamar atenção */
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(255, 74, 74, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #8b949e;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
+        .modal-badge {
+            background: #ff4a4a;
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            animation: piscar 1s infinite alternate;
+        }
+
+        .modal-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .modal-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #c9d1d9;
+        }
+
+        .btn-urgente {
+            background: linear-gradient(45deg, #ff4a4a, #ff7676);
+            box-shadow: 0 4px 15px rgba(255, 74, 74, 0.4);
+            color: #ffffff;
+        }
+
+        .btn-urgente:hover {
+            box-shadow: 0 6px 20px rgba(255, 74, 74, 0.6);
+        }
+
+        @keyframes piscar {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 74, 74, 0); }
+            100% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255, 74, 74, 0.6); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="animar-titulo">Paulo Tecnologia</h1>
+        <p>Inovação, inteligência e o futuro digital moldados para o seu negócio. Descubra como nossas soluções tecnológicas podem transformar a sua realidade.</p>
+        <a href="#" class="btn">Conheça Nossas Soluções</a>
+    </div>
+
+    <div class="modal-overlay" id="modal-saida">
+        <div class="modal-content">
+            <button class="modal-close" id="fechar-modal" aria-label="Fechar">&times;</button>
+            <div class="modal-badge">SÓ AGORA: 80% OFF</div>
+            <h2>Espere! Não vá embora ainda...</h2>
+            <p>Preparamos uma condição única para transformar seu negócio hoje. Clique abaixo para garantir 80% de desconto imediato.</p>
+            <a href="#" class="btn btn-urgente">Quero Meus 80% de Desconto</a>
+        </div>
+    </div>
+
+    <footer>
+        <a href="#" target="_blank" class="facebook" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="#" target="_blank" class="instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank" class="linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script>
+        // Animação original das letras do título
+        const titulo = document.getElementById('animar-titulo');
+        const texto = titulo.innerText;
+        titulo.innerHTML = ''; 
+
+        for (let i = 0; i < texto.length; i++) {
+            const span = document.createElement('span');
+            if (texto[i] === ' ') {
+                span.classList.add('espaco');
+            } else {
+                span.innerText = texto[i];
+            }
+            span.style.animationDelay = `${i * 0.08}s`;
+            titulo.appendChild(span);
+        }
+
+        // ==================== LÓGICA DE INTENÇÃO DE SAÍDA ====================
+        const modalSaida = document.getElementById('modal-saida');
+        const btnFechar = document.getElementById('fechar-modal');
+
+        // Monitora o movimento do mouse no documento
+        document.addEventListener('mouseleave', (evento) => {
+            // Se a posição Y do mouse for menor que 20px, significa que ele subiu em direção à barra do navegador
+            if (evento.clientY < 20) {
+                modalSaida.classList.add('active');
+            }
+        });
+
+        // Fecha o modal ao clicar no botão "X"
+        btnFechar.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalSaida.classList.remove('active');
+        });
+
+        // Opcional: Fecha o modal se o usuário clicar fora da caixa interna
+        modalSaida.addEventListener('click', (e) => {
+            if (e.target === modalSaida) {
+                modalSaida.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
